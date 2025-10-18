@@ -18,39 +18,57 @@ ver. 1.0.0
 ```
 py-shooting-all-direction/
 ├── src/
-│   └── all-direction-shooting/     # ゲーム本体
-│       ├── main.py                 # メイン処理
-│       ├── actors.py               # ゲームオブジェクト（プレイヤー、敵、弾）
-│       ├── field.py                # ゲーム環境（背景、スコア）
-│       ├── utils.py                # ユーティリティ（画像、フォント管理）
-│       ├── images/                 # ゲーム画像資源
-│       └── fonts/                  # フォント
-├── requirements.txt                # Python依存ライブラリ
-└── README.md                        # このファイル
+│   ├── main.py                 # メイン処理
+│   ├── actors.py               # ゲームオブジェクト（プレイヤー、敵、弾）
+│   ├── field.py                # ゲーム環境（背景、スコア）
+│   ├── utils.py                # ユーティリティ（画像、フォント管理）
+│   ├── images/                 # ゲーム画像資源
+│   │   ├── Background.png
+│   │   ├── Player.png
+│   │   ├── Enemy1.png - Enemy4.png
+│   │   ├── Bullet.png
+│   │   ├── Target.png
+│   │   └── HPbar.png / HPbar-fill.png
+│   └── fonts/                  # フォント
+│       └── HeadlinerNo.45 DEMO.ttf
+├── run_game.py                 # ゲーム起動スクリプト
+├── pyproject.toml              # プロジェクト設定
+├── .python-version             # Python バージョン管理
+├── uv.lock                      # 依存パッケージロックファイル
+└── README.md                    # このファイル
 ```
 
 ## セットアップと実行
 
 ### 前提条件
 
-- Python 3.11 以上
-- pip（Python パッケージマネージャー）
+- Python 3.13 以上
+- [uv](https://github.com/astral-sh/uv) - Pythonパッケージマネージャー
+- macOS の場合: Homebrew でインストールされた以下のライブラリ
+  - SDL2
+  - pkg-config
+  - freetype
 
-### インストール
+### インストール（macOS）
 
-1. 依存ライブラリをインストール
+#### 1. Homebrew で必要なライブラリをインストール
 
 ```bash
-pip install -r requirements.txt
+brew install sdl2 pkg-config freetype
+```
+
+#### 2. Python 依存ライブラリをインストール
+
+```bash
+uv sync
 ```
 
 ### 実行
 
-ゲームを起動します
+ゲームを起動するには、プロジェクトルートから以下のコマンドを実行します：
 
 ```bash
-cd src/all-direction-shooting
-python3 main.py
+uv run python run_game.py
 ```
 
 ゲーム画面が起動し、プレイできます。
@@ -62,7 +80,3 @@ python3 main.py
 - **敵の最大数**: 100 体
 - **クリア条件**: スコア 10000 点到達
 - **ゲームオーバー条件**: プレイヤーの HP が 0 になる
-
-## ライセンス
-
--
